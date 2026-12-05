@@ -1,11 +1,11 @@
-import { makeScanner } from './scan.js?v=202612010433';
-import { loadMod } from './load.js?v=202612010433';
+import { makeScanner } from './scan.js?v=202612051707';
+import { loadMod } from './load.js?v=202612051707';
 
 let scannerPromise = null;
 
 function getScanner() {
   if (!scannerPromise) {
-    scannerPromise = fetch(new URL('../vanilla.json?v=202612010433', import.meta.url))
+    scannerPromise = fetch(new URL('../vanilla.json?v=202612051707', import.meta.url))
       .then((r) => {
         if (!r.ok) throw new Error('could not load vanilla.json (' + r.status + ')');
         return r.json();
