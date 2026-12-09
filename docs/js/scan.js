@@ -1,6 +1,6 @@
 // Port of python/scan130.py.
-import { re, search, finditer, findall, fullmatch, countChar, strip as pyStrip } from './pyre.js?v=202612051707';
-import { parse, strip, preprocess, nocomment, definesFor } from './enfparse.js?v=202612051707';
+import { re, search, finditer, findall, fullmatch, countChar, strip as pyStrip } from './pyre.js?v=202612091651';
+import { parse, strip, preprocess, nocomment, definesFor } from './enfparse.js?v=202612091651';
 
 const LEVELS = ['BREAK', 'RISK', 'INFO'];
 
