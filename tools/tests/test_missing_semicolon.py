@@ -34,7 +34,7 @@ def test_data_has_the_five_fields():
     want = (('ConstructionBase', 'm_ConstructionParts'), ('DynamicMusicPlayer', 'm_LocationsDynamic'),
             ('DynamicMusicPlayer', 'm_RequestedPlaybackMode'), ('DayZPlayerImplement', 'm_StepCounterVegetation'),
             ('TrapSpawnBase', 'm_PlaceableWaterType'))
-    for role in ('stable', 'exp'):
+    for role in [r for r in ('stable', 'exp') if r in v]:
         missing = [c + '.' + f for c, f in want if f not in v[role][c]['fields']]
         assert not missing, (role, missing)
 

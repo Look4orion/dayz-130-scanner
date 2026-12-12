@@ -218,7 +218,9 @@ modded class Land_WarheadStorage_Main
 
 
 def test_hotfix_reports_what_the_hotfix_removed():
-    r = scan(HOTFIX_REMOVED)
+    sys.path.insert(0, os.path.dirname(__file__))
+    from frozen import frozen
+    r = scan(HOTFIX_REMOVED, frozen())
     assert 'overrides ConstructionPart.CanSimulateItemFalling() which no longer exists in 1.30.164289' in r['BREAK'], r['BREAK']
     assert not any('1.29' in m or '164200' in m for lv in levels(r) for m in r[lv]), r
 

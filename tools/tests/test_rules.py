@@ -25,7 +25,9 @@ def test_current_data_has_no_stale_rules():
 
 
 def test_newer_stable_flags_every_rule():
-    code, out = run(vanilla_with_stable('1.30.164300'))
+    stable = json.load(open(VANILLA))['versions']['stable']
+    newer = stable.rsplit('.', 1)[0] + '.' + str(int(stable.rsplit('.', 1)[1]) + 1)
+    code, out = run(vanilla_with_stable(newer))
     n = len(json.load(open(RULES)))
     assert code == 1 and out[-1] == 'stale %d' % n and n >= 20, (n, out[-1])
 
