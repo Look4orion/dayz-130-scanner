@@ -1,5 +1,5 @@
-import { extractScripts } from './pbo.js?v=202612111913';
-import { decodeText } from './pyre.js?v=202612111913';
+import { extractScripts } from './pbo.js?v=202612151648';
+import { decodeText } from './pyre.js?v=202612151648';
 
 export async function loadMod(mod, rel = (pbo, name) => pbo + '/' + name) {
   const out = { id: mod.id, mod: mod.mod, kind: mod.kind, files: [], pbos: [] };
